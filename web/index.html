@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Diffusion Dissection Lab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Retro CSS: 98.css -->
+  <link rel="stylesheet" href="https://unpkg.com/98.css/dist/98.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="window" id="app">
+    <div class="title-bar">
+      <div class="title-bar-text">Diffusion Dissection Lab</div>
+      <div class="title-bar-controls">
+        <button aria-label="Minimize"></button>
+        <button aria-label="Maximize"></button>
+        <button aria-label="Close"></button>
+      </div>
+    </div>
+    <div class="window-body">
+      <div class="toolbar">
+        <div class="loader-group">
+          <label class="field-row">
+            <span>JSON file</span>
+            <input type="file" id="jsonInput" accept="application/json">
+          </label>
+          <label class="field-row">
+            <span>Load Folder</span>
+            <input type="file" id="folderInput" webkitdirectory directory multiple>
+          </label>
+          <div class="field-row url-loader">
+            <label for="urlInput">Load via URL</label>
+            <input type="text" id="urlInput" placeholder="/out/run1/trace.json">
+            <button id="loadUrlBtn" class="btn">Load</button>
+          </div>
+        </div>
+        <div class="field-row stepper">
+          <label for="step">Step</label>
+          <input type="range" min="0" max="0" value="0" id="step">
+          <span id="stepLabel">0</span>
+        </div>
+      </div>
+
+      <div id="status" class="mono tiny statusline"></div>
+
+      <div class="grid">
+        <div class="panel">
+          <div class="crt">
+            <img id="img" alt="step image">
+            <div class="scanlines"></div>
+          </div>
+          <div class="status">
+            <span id="imgCaption">—</span>
+          </div>
+        </div>
+        <div class="panel">
+          <fieldset>
+            <legend>Run</legend>
+            <div id="runMeta" class="mono small"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Prompt</legend>
+            <div id="prompt" class="mono"></div>
+            <div id="tokens" class="mono tiny"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Step Metrics</legend>
+            <ul class="mono tiny" id="metrics"></ul>
+          </fieldset>
+          <fieldset>
+            <legend>CFG formula</legend>
+            <div class="mono tiny">
+              eps_guided = eps_uncond + cfg * (eps_text - eps_uncond)
+            </div>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+    <div class="footer mono tiny">
+      Tip: For offline viewing, use “Load Folder” and select your out/runX directory. Or run a local server and use “Load via URL”.
+    </div>
+  </div>
+  <script src="viewer.js"></script>
+</body>
+</html>
